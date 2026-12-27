@@ -15,10 +15,6 @@
   theme: events
   kind: UNESCO
   text: Worked at the event as a learning facilitator.
-- title: ChangeNOW summit in Paris
-  theme: events
-  kind: International summit, 2022
-  text: Took part in ChangeNOW, which brings together people working on solutions to environmental and social problems.
 - title: An event to redesign a school's teaching
   image: builders.jpg
   image_alt: Logo of ESITC Caen, now Builders École d'ingénieurs
