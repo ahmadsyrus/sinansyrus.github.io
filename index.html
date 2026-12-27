@@ -90,9 +90,9 @@
   <div class="seg" role="group" aria-label="Choose how the case studies are written"><button id="plain" aria-pressed="true">Plain</button><button id="tech" aria-pressed="false">Technical</button></div>
   <div class="seg" id="themes" role="group" aria-label="Filter projects by theme"><button data-t="" aria-pressed="true">All</button><button data-t="finance" aria-pressed="false">Finance</button><button data-t="learning" aria-pressed="false">Learning and games</button><button data-t="events" aria-pressed="false">Partners and events</button><button data-t="research" aria-pressed="false">Research</button></div></div>
   <div class="cases" id="caselist" data-mode="plain">
-  {% for c in site.data.projects %}<article data-t="{{ c.theme }}"><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p></div></article>
+  {% for c in site.data.projects %}<article data-t="{{ c.theme }}"><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</div></article>
   {% endfor %}</div>
-  <div id="more"><h3>More projects</h3><div class="more">{% for c in site.data.more_projects %}<article data-t="{{ c.theme }}"><h4>{{ c.title }}</h4><p class="kind">{{ c.kind }}</p><p>{{ c.text }}</p></article>{% endfor %}</div></div>
+  <div id="more"><h3>More projects</h3><div class="more">{% for c in site.data.more_projects %}<article data-t="{{ c.theme }}"><h4>{{ c.title }}</h4><p class="kind">{{ c.kind }}</p><p>{{ c.text }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</article>{% endfor %}</div></div>
 </section>
 
 <section class="band" id="where">

@@ -11,6 +11,7 @@ Open the file, click the pencil icon, edit, then click **Commit changes**.
 | The four big figures | `_data/numbers.yml` |
 | Main projects (plain and technical wording) | `_data/projects.yml` |
 | Shorter projects | `_data/more_projects.yml` |
+| Project pictures | put the file in `assets/projects`, then name it under `image` in the project |
 | "What I improved" | `_data/improvements.yml` |
 | The map and what you did where | `_data/work.yml` |
 | Jobs | `_data/experience.yml` |

@@ -1,6 +1,9 @@
 # Shorter projects, shown as a list under the main case studies.
 # theme is one of: finance, learning, research, events
+# image is optional: a file in assets/projects, with image_alt describing it for people who cannot see it.
 - title: A game that gets kids to tidy up
+  image: tidying-game.jpg
+  image_alt: A slide on how the game was built, from target audience to game rules
   theme: learning
   kind: Learning game, 2021 to 2022, team project
   text: Designed a game that nudges children toward tidy habits in real life, then tested the prototype with 30+ people.
@@ -8,11 +11,19 @@
   theme: learning
   kind: Comparative study, 2021 to 2022
   text: Compared how places such as CERN, the UK National Gallery and the Musée Carnavalet teach their visitors, using a shared scoring scale.
+- title: ChangeNOW summit in Paris
+  theme: events
+  kind: International summit, 2022
+  text: Took part in ChangeNOW, which brings together people working on solutions to environmental and social problems.
 - title: An event to redesign a school's teaching
+  image: builders.jpg
+  image_alt: Logo of ESITC Caen, now Builders École d'ingénieurs
   theme: events
   kind: Builders École d'ingénieurs, 2022 to 2023
   text: Planned and ran Builders4Society, where people from across an engineering school shaped its teaching strategy for the next year.
 - title: Pakistan Mango and Biryani Festival
+  image: mango-festival.jpg
+  image_alt: Sinan smiling in front of yellow balloons
   theme: events
   kind: Embassy of Pakistan in Ankara, 2019
   text: Worked with a team of 10 on the timeline, partners and publicity, beating expected turnout while staying under budget.
@@ -21,6 +32,8 @@
   kind: Embassy of Pakistan in Ankara, 2020
   text: Coordinated with the authorities to collect and deliver Eid presents to Pakistani citizens held in Turkish prisons.
 - title: Did cruise ships spread COVID-19?
+  image: cruise-timeline.jpg
+  image_alt: Timeline of confirmed COVID-19 cases aboard the Diamond Princess
   theme: research
   kind: Mixed-methods research, 2020
   text: Studied the Diamond Princess and Grand Princess. Their role depended on quarantine rules and passenger testing.

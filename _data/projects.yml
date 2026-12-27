@@ -1,5 +1,7 @@
 # Smaller case studies. Each one is told twice: "plain" for anyone, "technical" for specialists.
 - title: Six months of training, or two weeks?
+  image: loreal-redesign.jpg
+  image_alt: Our design board, moving from research to the learner's journey to a new program grid
   theme: learning
   kind: Audit of L'Oréal's MYT (Make Your Technology) program, 2022, team lead
   figure: 2 weeks
@@ -12,6 +14,8 @@
     defined KPIs with dashboards to track them, and rebuilt the program grid from six months to two weeks.
   tools: Learning analytics, instructional design, KPI dashboards
 - title: Four UN goals, one community
+  image: learningplanet-alliance.jpg
+  image_alt: Logos of the LearningPlanet Alliance, the Learning Planet Institute and UNESCO
   theme: events
   kind: UNESCO's LearningPlanet Alliance, 2022
   figure: 4 projects
@@ -24,6 +28,8 @@
     analyses and feedback, and built a framework for recurring impact monitoring reports.
   tools: Partner coordination, facilitation, impact monitoring
 - title: Can a game teach colonial history?
+  image: new-world-game.jpg
+  image_alt: Hands moving colored pieces, handmade cards and a rulebook around the game table
   theme: learning
   kind: Conflict simulation game, University College Utrecht, 2021, team project
   figure: The Americas
