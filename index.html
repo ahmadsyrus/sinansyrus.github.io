@@ -101,14 +101,14 @@
   <div class="cases" id="caselist" data-mode="plain">
   {% for c in site.data.projects %}<article id="p-{{ c.title | slugify }}" data-t="{{ c.theme }}"><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</div></article>
   {% endfor %}</div>
-  <div id="more"><h3>More projects</h3><div class="more">{% for c in site.data.more_projects %}<article data-t="{{ c.theme }}"><h4>{{ c.title }}</h4><p class="kind">{{ c.kind }}</p><p>{{ c.text }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</article>{% endfor %}</div></div>
+  <div id="more"><h3>More projects</h3><div class="more">{% for c in site.data.more_projects %}<article data-t="{{ c.theme }}"><h4>{{ c.title }}</h4><p class="kind">{{ c.kind }}</p><p>{{ c.text }}</p>{% if c.link %}<p class="more-link"><a href="{{ c.link }}">{{ c.link_text }}</a></p>{% endif %}{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</article>{% endfor %}</div></div>
 </section>
 
 <section class="band tint" id="timeline">
   <div class="head"><h2>Year by year</h2><p>Events, projects and jobs in order. Pick a year or step through.</p></div>
   <div class="years" id="years" role="group" aria-label="Choose a year"></div>
   <div id="moments" aria-live="polite">{% for m in site.data.timeline %}<article data-y="{{ m.year }}"><div class="view">{% if m.image %}<img src="assets/projects/{{ m.image }}" alt="{{ m.image_alt | escape }}" loading="lazy">{% elsif m.bars %}<div class="vb">{% for b in m.bars %}<div class="bar"><p>{{ b.label }} <b>{{ b.show }}</b></p><div class="trk"><i style="width:{{ b.value }}%"></i></div></div>{% endfor %}</div>{% else %}<p>{{ m.big }}</p>{% endif %}</div>
-    <div class="story"><p class="yr">{{ m.year }}</p><h3>{{ m.title }}</h3><p class="kind">{{ m.place }}</p><p>{{ m.text }}</p></div></article>
+    <div class="story"><p class="yr">{{ m.year }}</p><h3>{{ m.title }}</h3><p class="kind">{{ m.place }}</p><p>{{ m.text }}</p>{% if m.link %}<p class="more-link"><a href="{{ m.link }}">{{ m.link_text }}</a></p>{% endif %}</div></article>
   {% endfor %}</div>
   <div class="step" id="step" hidden><button class="btn line" id="prev">Previous</button><button class="btn" id="next">Next</button><span id="at" class="small"></span></div>
 </section>

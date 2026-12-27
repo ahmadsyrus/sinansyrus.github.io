@@ -1,5 +1,6 @@
 # The photo timeline, oldest first. Each entry has a year, title, place and text.
 # image is optional (a file in assets/projects, with image_alt). Without one, "bars" draws a small chart (values out of 100), or "big" is shown in large type.
+# link and link_text are optional and add a link under the text.
 - year: 2018
   title: Started at Sciences Po
   place: Bachelor's in politics and social sciences, France
@@ -49,12 +50,14 @@
 - year: 2022
   title: ChangeNOW summit
   place: Attendee, Paris
-  text: I attended to meet and connect with people working on solutions to environmental and social problems.
-  big: ChangeNOW 2022
+  text: I met organizations to bring on board as partners, started new working relationships, and took session notes and photos for news articles.
+  big: "ChangeNOW, May 19 to 21"
+  link: https://www.grandpalais.fr/en/program/changenow-worlds-largest-event-planet
+  link_text: About the event (Grand Palais)
 - year: 2022
   title: Transforming Education Pre-Summit
   place: Learning facilitator, UNESCO, Paris
-  text: I worked as a learning facilitator at UNESCO's three-day meeting ahead of the UN summit on the future of education.
+  text: I facilitated learning seminars, talks and interactive events at UNESCO's three-day meeting ahead of the UN summit on education.
   big: "UNESCO, June 28 to 30"
 - year: 2022
   title: Joined FORVIA
