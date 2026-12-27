@@ -1,0 +1,64 @@
+# Your jobs, newest first. Each point has tags that drive the filter buttons:
+# finance, data, learning, policy
+- company: Dream 3 Consulting
+  place: Lahore, remote
+  role: Counselor for Europe and Research Mentor
+  dates: 08.2026 – present
+  points:
+    - text: Advise students and mentor them through history and policy research papers.
+      tags: learning policy
+- company: Saltgate, Alternative Investment Services
+  place: Luxembourg
+  role: Fund Accountant (Private Equity, Debt and Real Estate), full-time internship
+  dates: 08.2025 – 07.2026
+  points:
+    - text: Kept monthly, quarterly and year-end books for 3 funds and their sub-funds in Yardi and Investran, tracing differences to their root cause.
+      tags: finance data
+    - text: Processed 250+ payments under four-eye and callback controls, catching errors in amounts, currencies and bank details before release.
+      tags: finance
+    - text: Prepared Lux GAAP annual accounts for 4 sub-funds and answered auditors' requests with evidence.
+      tags: finance
+    - text: Reported weekly cash positions in EUR, CHF and GBP, flagging shortfalls early and recommending transfers to cover them.
+      tags: finance data
+    - text: Acted as a day-to-day contact for fund managers, banks, auditors and third parties.
+      tags: finance
+- company: FORVIA, Clean Mobility
+  place: Paris
+  role: HR and Communications Apprentice (Data Analysis)
+  dates: 09.2022 – 08.2023
+  points:
+    - text: Built an automated Power BI dashboard tracking a €1M+ annual budget for senior management.
+      tags: data finance
+    - text: Kept training participation at 98% despite a 13% budget cut, using needs assessments and career projections.
+      tags: learning data
+    - text: Analyzed 4 surveys with 18,000+ responses on ESG, satisfaction and careers.
+      tags: data
+    - text: Designed training programs and helped manage the learning management system.
+      tags: learning
+- company: UNESCO, LearningPlanet Alliance
+  place: Paris
+  role: Community Relationship Coordinator, full-time internship
+  dates: 03.2022 – 08.2022
+  points:
+    - text: Coordinated 4 UN SDG initiatives and 10+ events as a main contact for partners.
+      tags: policy learning
+    - text: Doubled the community from 105 to 200+ members and helped onboard 5 partner organizations.
+      tags: policy
+    - text: Designed and facilitated trainings and workshops from needs analyses and participant feedback.
+      tags: learning
+- company: D&B Consulting Group
+  place: South Korea, remote
+  role: Training Consultant
+  dates: 09.2021 – 03.2022
+  points:
+    - text: Designed tailored courses, refined digital content using learning metrics, and built Power BI training reports.
+      tags: learning data
+- company: Embassy of Pakistan
+  place: Ankara
+  role: Project Coordinator and Researcher, internships
+  dates: Summers 2019 and 2020
+  points:
+    - text: Researched and wrote 20+ political and economic briefs, condensing complex material for visiting dignitaries.
+      tags: policy
+    - text: Worked with the embassy accountant on budget proposals for 5 COVID-19 relief initiatives, securing $50,000.
+      tags: finance policy

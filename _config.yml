@@ -1,0 +1,5 @@
+title: Sinan Syrus
+url: https://ahmadsyrus.github.io
+# The part of the web address after github.io. If the repository is renamed to ahmadsyrus.github.io, change this to ""
+baseurl: /sinansyrus.github.io
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock]

@@ -1,0 +1,112 @@
+---
+---
+{% assign p = site.data.profile %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ p.name }}</title>
+<meta name="claude:search" content="Personal portfolio website of a fund accountant and analyst in Luxembourg. Visitors play a payment-checking game, compare fund fees with sliders, explore a 201-person climate survey, and switch case studies between plain and technical wording. Petrol blue with a large portrait. Also a CV, resume or online profile.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{ p.description | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
+<meta property="og:type" content="profile"><meta property="og:title" content="{{ p.name }}: {{ p.headline | escape }}">
+<meta property="og:description" content="{{ p.description | escape }}"><meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ p.name | jsonify }},"alternateName":"Ahmad Sinan Syrus","jobTitle":"Fund Accountant","url":"{{ site.url }}{{ site.baseurl }}/","image":"{{ site.url }}{{ site.baseurl }}/assets/sinan-syrus.jpg","description":{{ p.description | jsonify }},"address":{"@type":"PostalAddress","addressCountry":"LU"},"alumniOf":[{% for e in site.data.education %}{"@type":"CollegeOrUniversity","name":{{ e.school | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"knowsLanguage":["en","ur","fr","hi"],"sameAs":[{{ p.linkedin | jsonify }}]}</script>
+</head>
+<body>
+<header class="hero band">
+  <img src="assets/sinan-syrus.jpg" width="1300" height="1539" alt="Portrait of {{ p.name }}, smiling, in a dark suit, striped shirt and burgundy tie" fetchpriority="high">
+  <nav aria-label="Main"><a class="home" href="#top" id="top">{{ p.name }}</a><span><a href="#try">Try my work</a><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span></nav>
+  <div class="say">
+    <h1>{{ p.headline }}</h1>
+    <p>{{ p.intro }}</p>
+    <p class="act"><a class="btn" href="#try">Try my work</a><a class="btn line" href="{{ p.resume }}">Resume (PDF)</a></p>
+  </div>
+</header>
+
+<section class="nums band" aria-label="Key results"><dl>
+{% for n in site.data.numbers %}<div><dt>{{ n.figure }}</dt><dd>{{ n.text }} <b>{{ n.where }}</b></dd></div>
+{% endfor %}</dl></section>
+
+<main>
+<section class="band" id="try">
+  <div class="head"><h2>Would you release this payment?</h2>
+  <p>At Saltgate I checked payments like these before any money moved. Compare the instruction with the invoice. Tap the line that's wrong, or release it if everything matches.</p>
+  <p class="small">All companies, amounts and account numbers here are invented.</p></div>
+  <div id="game">
+    <ol id="dots" aria-label="Your progress"></ol>
+    <div class="docs">
+      <article class="doc"><h3>Invoice and records</h3><dl id="inv"></dl></article>
+      <article class="doc pay"><h3>Payment instruction</h3><div id="ins"></div><button class="btn" id="release">Release payment</button></article>
+    </div>
+    <div id="verdict" role="status"></div>
+  </div>
+</section>
+
+<section class="band tint" id="fees">
+  <div class="head"><h2>How much of the return do you keep?</h2>
+  <p>For a hedge funds course I compared funds of funds, which charge two layers of fees, with DELTA, a cheaper strategy that copies hedge fund returns by rule. Move the sliders to see what the fees do over time.</p></div>
+  <div class="tool">
+    <div class="ctl">
+      <label for="ret">Yearly return before fees <output id="reto" for="ret"></output></label><input type="range" id="ret" min="1" max="20" value="10">
+      <label for="yrs">Years invested <output id="yrso" for="yrs"></output></label><input type="range" id="yrs" min="1" max="25" value="10">
+      <p id="feesay" class="say2" role="status"></p>
+    </div>
+    <div><p class="key"><i class="k1"></i>You keep <i class="k2"></i>Lost to fees</p><div id="feebars"></div></div>
+  </div>
+  <details><summary>How this is calculated</summary><p>€100,000 invested, with the same return every year. Management fees come off first, then the performance fee on what is left. The two-layer structure pays 2% and 20% to the underlying funds, then 1% and 10% to the fund of funds. For the satellite fund, the 15% applies only above a 3% hurdle. Real returns vary from year to year, so treat this as an illustration, not a forecast or advice.</p></details>
+</section>
+
+<section class="band" id="survey">
+  <div class="head"><h2>Do degrees make people more climate-aware?</h2>
+  <p>In 2021 my team surveyed 201 people to find out. We expected awareness to rise with education, and it didn't. Pick a question and a group to look for yourself.</p></div>
+  <div class="tool">
+    <div class="ctl">
+      <label for="q">Question</label><select id="q"></select>
+      <fieldset id="by"><legend>Compare by</legend></fieldset>
+      <p id="surveysay" class="say2" role="status"></p>
+    </div>
+    <div id="surveybars"></div>
+  </div>
+  <details><summary>About the data</summary><p>201 responses to an online survey, most of them from France, Ukraine and Poland, so it isn't representative of any one country. Groups with very few answers, such as the 11 PhD holders, swing easily. Groups too small to compare are left out of the bars. The <a href="https://github.com/olhaguley/Open-Science-data--Team-8">full dataset is public</a>, as part of an open science project.</p></details>
+</section>
+
+<section class="band deep" id="cases">
+  <div class="head"><h2>Same work, two ways of telling it</h2>
+  <p>Specialists want the method. Everyone else wants the point. Switch between them.</p>
+  <div class="seg" role="group" aria-label="Choose how the case studies are written"><button id="plain" aria-pressed="true">Plain</button><button id="tech" aria-pressed="false">Technical</button></div></div>
+  <div class="cases" id="caselist" data-mode="plain">
+  {% for c in site.data.projects %}<article><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p></div></article>
+  {% endfor %}</div>
+</section>
+
+<section class="band" id="experience">
+  <div class="head"><h2>Experience</h2>
+  <p>Hiring for something specific? Choose it, and the relevant work stands out.</p>
+  <div class="seg" id="filter" role="group" aria-label="Highlight experience"><button data-f="" aria-pressed="true">Everything</button><button data-f="finance" aria-pressed="false">Finance</button><button data-f="data" aria-pressed="false">Data</button><button data-f="learning" aria-pressed="false">Learning</button><button data-f="policy" aria-pressed="false">Policy</button></div>
+  <p id="count" class="small" role="status"></p></div>
+  <div class="jobs">
+  {% for j in site.data.experience %}<article><header><h3>{{ j.company | escape }}</h3><p>{{ j.role }}</p><p class="small">{{ j.dates }}<br>{{ j.place }}</p></header><ul>{% for t in j.points %}<li data-tags="{{ t.tags }}">{{ t.text }}</li>{% endfor %}</ul></article>
+  {% endfor %}</div>
+</section>
+
+<section class="band tint" id="education">
+  <div class="head"><h2>Three degrees, one habit</h2><p>Each taught me a different way to answer the same question: what do the numbers actually say, and who needs to know?</p></div>
+  <div class="edu">{% for e in site.data.education %}<article><h3>{{ e.gave }}</h3><p>{{ e.degree }}<br><b>{{ e.school }}</b></p><p class="small">{{ e.dates }}</p></article>{% endfor %}</div>
+  <dl class="skills">{% for s in site.data.skills %}<div><dt>{{ s.group }}</dt><dd>{{ s.items }}</dd></div>{% endfor %}</dl>
+</section>
+</main>
+
+<footer class="band deep" id="contact">
+  <h2>Let's talk</h2>
+  <p>{{ p.looking_for }}</p>
+  <p class="act"><a class="btn" href="mailto:{{ p.email }}">{{ p.email }}</a><a class="btn line" href="{{ p.linkedin }}">LinkedIn</a><a class="btn line" href="{{ p.resume }}">Resume (PDF)</a></p>
+  <p class="small">{{ p.name }}, {{ p.location }}</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
