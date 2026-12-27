@@ -1,5 +1,5 @@
 # The photo timeline, oldest first. Each entry has a year, title, place and text.
-# image is optional (a file in assets/projects, with image_alt). Without one, "big" is shown in large type instead.
+# image is optional (a file in assets/projects, with image_alt). Without one, "bars" draws a small chart (values out of 100), or "big" is shown in large type.
 - year: 2018
   title: Started at Sciences Po
   place: Bachelor's in politics and social sciences, France
@@ -54,7 +54,7 @@
 - year: 2022
   title: Joined FORVIA
   place: HR and Communications Apprentice, Paris
-  text: Over the year I analyzed four surveys, built a budget dashboard, and helped keep training going after a budget cut.
+  text: I analyzed four surveys on sustainability, job satisfaction and careers, so the Group could act on what people said.
   big: 18,000+ survey responses
 - year: 2023
   title: Builders4Society
@@ -62,16 +62,65 @@
   text: I planned and ran an event where people from across an engineering school shaped how it would teach the next year.
   image: builders.jpg
   image_alt: Logo of ESITC Caen, now Builders École d'ingénieurs
+- year: 2023
+  title: Does more training mean better performance?
+  place: Master's thesis, Université Paris Cité
+  text: I followed training and performance ratings at one company over three years, using R. It completed my master's in research and education.
+  big: 3 years of employee data
+- year: 2023
+  title: Training kept up on a smaller budget
+  place: FORVIA, Paris
+  text: The training budget was cut by 13%. I used needs assessments to help decide where money mattered most, and participation held at 98%.
+  bars:
+    - { label: Budget compared with before, value: 87, show: 87% }
+    - { label: Training participation, value: 98, show: 98% }
 - year: 2024
   title: Back to university for finance
   place: Master in Wealth Management, University of Luxembourg
   text: I moved to Luxembourg to learn how funds, tax and compliance work from the inside.
   big: Hello, Luxembourg
+- year: 2024
+  title: When France printed too much money
+  place: Monetary history, University of Luxembourg, co-authored
+  text: We traced how deficits and overprinting destroyed the assignat, the paper currency of the French Revolution.
+  big: 1789 to 1796, a currency collapses
+- year: 2024
+  title: What moves Walmart's share price?
+  place: Econometrics, University of Luxembourg, co-authored
+  text: We tested which signals moved together with the share price, then built a tool where you change one input and see what happens.
+  big: 34 years of market data
+- year: 2025
+  title: Is PayPal worth more than its price?
+  place: Equity research, University of Luxembourg
+  text: I projected five years of revenue and costs, valued the company, and recommended buying.
+  big: +11.9% to my target price
+- year: 2025
+  title: Why does Halozyme keep more of each sale?
+  place: Equity research, University of Luxembourg
+  text: I compared this biotech with its peers, then weighed its strong margins against patent and legal risks.
+  bars:
+    - { label: Halozyme gross margin, value: 84.3, show: 84.3% }
+    - { label: Industry average, value: 69.8, show: 69.8% }
 - year: 2025
   title: Fund accountant at Saltgate
-  place: Luxembourg
-  text: For a year I kept books, checked payments and prepared accounts for private equity, debt and real estate funds.
+  place: Full-time internship, Luxembourg
+  text: I began a year of keeping books and checking payments for private equity, debt and real estate funds.
   big: 250+ payments checked
+- year: 2025
+  title: Are two layers of hedge fund fees worth it?
+  place: Fund research, University of Luxembourg
+  text: I compared a fund of hedge funds with a rules-based copy of its strategies. It's the thinking behind the fee tool on this page.
+  big: Two layers of fees, or one?
+- year: 2026
+  title: Could satellites catch greenwashing?
+  place: Hedge fund design, University of Luxembourg, team project
+  text: We designed a fund that checks companies' environmental claims against satellite images, then invests on the difference.
+  big: Checking claims from space
+- year: 2026
+  title: A full year of fund accounts
+  place: Saltgate, Luxembourg
+  text: By July I had prepared annual accounts for 4 sub-funds, answered auditors' questions, and reported cash in three currencies each week.
+  big: 4 sets of annual accounts
 - year: 2026
   title: Mentoring young researchers
   place: Dream 3 Consulting, remote

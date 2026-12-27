@@ -107,7 +107,7 @@
 <section class="band tint" id="timeline">
   <div class="head"><h2>Year by year</h2><p>Events, projects and jobs in order. Pick a year or step through.</p></div>
   <div class="years" id="years" role="group" aria-label="Choose a year"></div>
-  <div id="moments" aria-live="polite">{% for m in site.data.timeline %}<article data-y="{{ m.year }}"><div class="view">{% if m.image %}<img src="assets/projects/{{ m.image }}" alt="{{ m.image_alt | escape }}" loading="lazy">{% else %}<p>{{ m.big }}</p>{% endif %}</div>
+  <div id="moments" aria-live="polite">{% for m in site.data.timeline %}<article data-y="{{ m.year }}"><div class="view">{% if m.image %}<img src="assets/projects/{{ m.image }}" alt="{{ m.image_alt | escape }}" loading="lazy">{% elsif m.bars %}<div class="vb">{% for b in m.bars %}<div class="bar"><p>{{ b.label }} <b>{{ b.show }}</b></p><div class="trk"><i style="width:{{ b.value }}%"></i></div></div>{% endfor %}</div>{% else %}<p>{{ m.big }}</p>{% endif %}</div>
     <div class="story"><p class="yr">{{ m.year }}</p><h3>{{ m.title }}</h3><p class="kind">{{ m.place }}</p><p>{{ m.text }}</p></div></article>
   {% endfor %}</div>
   <div class="step" id="step" hidden><button class="btn line" id="prev">Previous</button><button class="btn" id="next">Next</button><span id="at" class="small"></span></div>
