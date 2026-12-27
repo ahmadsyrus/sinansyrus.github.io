@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <title>{{ p.name }}</title>
-<meta name="claude:search" content="Personal portfolio website of a fund accountant and analyst in Luxembourg. Visitors play a payment-checking game, compare fund fees with sliders, explore a 201-person climate survey, filter projects, explore a map of past work, and switch case studies between plain and technical wording. Petrol blue with a large portrait. Also a CV, resume or online profile.">
+<meta name="claude:search" content="Personal portfolio website of a fund accountant and analyst in Luxembourg. Visitors play a payment-checking game, compare fund fees with sliders, explore a 201-person climate survey, filter projects, step through a photo timeline, pick a hiring field to see matching work, explore a map of past work, and switch case studies between plain and technical wording. Petrol blue with a large portrait. Also a CV, resume or online profile.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{ p.description | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
@@ -20,7 +20,7 @@
 <body>
 <header class="hero band">
   <img src="assets/sinan-syrus.jpg" width="1300" height="1539" alt="Portrait of {{ p.name }}, smiling, in a dark suit, striped shirt and burgundy tie" fetchpriority="high">
-  <nav aria-label="Main"><a class="home" href="#top" id="top">{{ p.name }}</a><span><a href="#try">Try my work</a><a href="#cases">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span></nav>
+  <nav aria-label="Main"><a class="home" href="#top" id="top">{{ p.name }}</a><span><a href="#try">Try my work</a><a href="#cases">Projects</a><a href="#timeline">Timeline</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span></nav>
   <div class="say">
     <h1>{{ p.headline }}</h1>
     <p>{{ p.intro }}</p>
@@ -33,6 +33,15 @@
 {% endfor %}</dl></section>
 
 <main>
+<section class="band tint" id="role">
+  <div class="head"><h2>What are you hiring for?</h2>
+  <div class="seg" id="roletabs" role="group" aria-label="Choose a field">{% for o in site.data.roles %}<button data-f="{{ o.filter }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ o.tab }}</button>{% endfor %}</div></div>
+  <div id="rolelist" aria-live="polite">{% for o in site.data.roles %}<article{% unless forloop.first %} hidden{% endunless %}>
+    <div><p class="lead">{{ o.text }}</p><p class="act"><a class="btn" href="{{ o.resume }}">{{ o.resume_label }}</a><a class="btn line" href="#experience">See the experience</a></p></div>
+    <ul>{% for c in o.projects %}<li><a href="#p-{{ c.title | slugify }}">{{ c.title }}</a><span>{{ c.why }}</span></li>{% endfor %}</ul>
+  </article>{% endfor %}</div>
+</section>
+
 <section class="band" id="try">
   <div class="head"><h2>Would you release this payment?</h2>
   <p>At Saltgate I checked payments like these before any money moved. Compare the instruction with the invoice. Tap the line that's wrong, or release it if everything matches.</p>
@@ -90,9 +99,18 @@
   <div class="seg" role="group" aria-label="Choose how the case studies are written"><button id="plain" aria-pressed="true">Plain</button><button id="tech" aria-pressed="false">Technical</button></div>
   <div class="seg" id="themes" role="group" aria-label="Filter projects by theme"><button data-t="" aria-pressed="true">All</button><button data-t="finance" aria-pressed="false">Finance</button><button data-t="learning" aria-pressed="false">Learning and games</button><button data-t="events" aria-pressed="false">Partners and events</button><button data-t="research" aria-pressed="false">Research</button></div></div>
   <div class="cases" id="caselist" data-mode="plain">
-  {% for c in site.data.projects %}<article data-t="{{ c.theme }}"><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</div></article>
+  {% for c in site.data.projects %}<article id="p-{{ c.title | slugify }}" data-t="{{ c.theme }}"><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</div></article>
   {% endfor %}</div>
   <div id="more"><h3>More projects</h3><div class="more">{% for c in site.data.more_projects %}<article data-t="{{ c.theme }}"><h4>{{ c.title }}</h4><p class="kind">{{ c.kind }}</p><p>{{ c.text }}</p>{% if c.image %}<img class="shot" src="assets/projects/{{ c.image }}" alt="{{ c.image_alt | escape }}" loading="lazy">{% endif %}</article>{% endfor %}</div></div>
+</section>
+
+<section class="band tint" id="timeline">
+  <div class="head"><h2>Year by year</h2><p>Events, projects and jobs in order. Pick a year or step through.</p></div>
+  <div class="years" id="years" role="group" aria-label="Choose a year"></div>
+  <div id="moments" aria-live="polite">{% for m in site.data.timeline %}<article data-y="{{ m.year }}"><div class="view">{% if m.image %}<img src="assets/projects/{{ m.image }}" alt="{{ m.image_alt | escape }}" loading="lazy">{% else %}<p>{{ m.big }}</p>{% endif %}</div>
+    <div class="story"><p class="yr">{{ m.year }}</p><h3>{{ m.title }}</h3><p class="kind">{{ m.place }}</p><p>{{ m.text }}</p></div></article>
+  {% endfor %}</div>
+  <div class="step" id="step" hidden><button class="btn line" id="prev">Previous</button><button class="btn" id="next">Next</button><span id="at" class="small"></span></div>
 </section>
 
 <section class="band" id="where">

@@ -1,0 +1,79 @@
+# The photo timeline, oldest first. Each entry has a year, title, place and text.
+# image is optional (a file in assets/projects, with image_alt). Without one, "big" is shown in large type instead.
+- year: 2018
+  title: Started at Sciences Po
+  place: Bachelor's in politics and social sciences, France
+  text: I chose a minor in finance and trade, and began asking how policy and markets shape each other.
+  big: Politics meets finance
+- year: 2019
+  title: Pakistan Mango and Biryani Festival
+  place: Embassy of Pakistan, Ankara
+  text: I worked with a team of 10 on the timeline, partners and publicity. More people came than expected, and we stayed under budget.
+  image: mango-festival.jpg
+  image_alt: Sinan smiling in front of yellow balloons
+- year: 2020
+  title: Relief work during COVID-19
+  place: Embassy of Pakistan, Ankara
+  text: I worked on budget proposals for 5 relief initiatives and helped get Eid gifts to Pakistani citizens held in Turkish prisons.
+  big: $50,000 secured
+- year: 2020
+  title: Did cruise ships spread COVID-19?
+  place: Research project
+  text: I followed the outbreaks on two cruise ships day by day. Quarantine rules and testing made the difference.
+  image: cruise-timeline.jpg
+  image_alt: Timeline of confirmed COVID-19 cases aboard the Diamond Princess
+- year: 2021
+  title: A game about colonial history
+  place: Exchange semester, University College Utrecht
+  text: We built a strategy game about the European colonization of the Americas to teach geopolitics through play.
+  image: new-world-game.jpg
+  image_alt: Hands moving colored pieces, handmade cards and a rulebook around the game table
+- year: 2021
+  title: A game that gets kids to tidy up
+  place: Université Paris Cité
+  text: I started a master's in research and education. One of the first projects was a game with small nudges, tested with 30+ people.
+  image: tidying-game.jpg
+  image_alt: A slide on how the game was built, from target audience to game rules
+- year: 2022
+  title: L'Oréal program redesign
+  place: Team lead, Paris
+  text: My team audited L'Oréal's first tech incubator and recommended going from six months to two weeks.
+  image: loreal-redesign.jpg
+  image_alt: Our design board, moving from research to the learner's journey to a new program grid
+- year: 2022
+  title: UNESCO's LearningPlanet Alliance
+  place: Community Relationship Coordinator, Paris
+  text: I coordinated 4 projects and 10+ events, led workshops, and saw the community double to 200+ members.
+  image: learningplanet-alliance.jpg
+  image_alt: Logos of the LearningPlanet Alliance, the Learning Planet Institute and UNESCO
+- year: 2022
+  title: ChangeNOW summit
+  place: Paris
+  text: I took part in ChangeNOW, which brings together people working on solutions to environmental and social problems.
+  big: ChangeNOW 2022
+- year: 2022
+  title: Joined FORVIA
+  place: HR and Communications Apprentice, Paris
+  text: Over the year I analyzed four surveys, built a budget dashboard, and helped keep training going after a budget cut.
+  big: 18,000+ survey responses
+- year: 2023
+  title: Builders4Society
+  place: Builders École d'ingénieurs
+  text: I planned and ran an event where people from across an engineering school shaped how it would teach the next year.
+  image: builders.jpg
+  image_alt: Logo of ESITC Caen, now Builders École d'ingénieurs
+- year: 2024
+  title: Back to university for finance
+  place: Master in Wealth Management, University of Luxembourg
+  text: I moved to Luxembourg to learn how funds, tax and compliance work from the inside.
+  big: Hello, Luxembourg
+- year: 2025
+  title: Fund accountant at Saltgate
+  place: Luxembourg
+  text: For a year I kept books, checked payments and prepared accounts for private equity, debt and real estate funds.
+  big: 250+ payments checked
+- year: 2026
+  title: Mentoring young researchers
+  place: Dream 3 Consulting, remote
+  text: I advise students on studying in Europe and guide them through their own history and policy research papers.
+  big: Passing it on

@@ -1,0 +1,29 @@
+# "What are you hiring for?" Each entry is one button. projects must match a title in projects.yml exactly.
+# filter is the Experience filter it switches on: finance, learning, data or policy.
+- tab: Finance
+  text: A year of fund accounting in private equity, debt and real estate, with 250+ payments checked and annual accounts prepared for 4 sub-funds.
+  filter: finance
+  resume: assets/Resume-Sinan-Syrus.pdf
+  resume_label: Finance resume (PDF)
+  projects:
+    - { title: Is PayPal worth more than its price?, why: A valuation with a clear buy call }
+    - { title: Why does Halozyme keep more of each sale?, why: Strong margins weighed against patent risk }
+    - { title: Could satellites catch greenwashing?, why: "A hedge fund design, from idea to fees" }
+- tab: Learning and development
+  text: A master's in learning sciences, training designed at FORVIA, and workshops led at UNESCO's LearningPlanet Alliance.
+  filter: learning
+  resume: assets/Resume-Sinan-Syrus-Learning.pdf
+  resume_label: Learning resume (PDF)
+  projects:
+    - { title: "Six months of training, or two weeks?", why: A redesign for L'Oréal }
+    - { title: Does more training mean better performance?, why: Three years of employee data }
+    - { title: Can a game teach colonial history?, why: Learning through play }
+- tab: Data and research
+  text: 18,000+ survey responses analyzed, an automated Power BI dashboard for senior management, and research in R.
+  filter: data
+  resume: assets/Resume-Sinan-Syrus.pdf
+  resume_label: Resume (PDF)
+  projects:
+    - { title: Does more training mean better performance?, why: A three-year study in R }
+    - { title: What moves a retail share price?, why: Regression on Walmart since 1990 }
+    - { title: "Six months of training, or two weeks?", why: Learning analytics for L'Oréal }

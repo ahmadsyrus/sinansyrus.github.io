@@ -130,4 +130,25 @@ work.places.forEach(p => make($('places'), p.name, () => {
   light([p]); $('done').replaceChildren(...work.processes.filter(r => r.done[p.id]).map(r => entry(r.name, '', r.done[p.id])));
 }));
 procs[0].click();
+
+/* ---------- 9. What are you hiring for ---------- */
+const roleTabs = [...document.querySelectorAll('#roletabs button')], roles = [...$('rolelist').children];
+roleTabs.forEach((b, i) => b.onclick = () => {
+  press(roleTabs, b); roles.forEach((a, k) => a.hidden = k !== i);
+  chips.find(c => c.dataset.f === b.dataset.f).click(); /* highlight the same field under Experience */
+});
+/* A project may be filtered out: show everything before jumping to it. */
+$('rolelist').onclick = e => { const a = e.target.closest('a[href^="#p-"]'); if (a) themes[0].click(); };
+
+/* ---------- 10. Timeline ---------- */
+const moments = [...$('moments').children]; let now = 0;
+const years = [...new Set(moments.map(m => m.dataset.y))].map(y => { const b = document.createElement('button'); b.textContent = y; b.onclick = () => goTo(moments.findIndex(m => m.dataset.y === y)); $('years').append(b); return b; });
+const goTo = i => {
+  now = i; moments.forEach((m, k) => m.hidden = k !== i);
+  press(years, years.find(b => b.textContent === moments[i].dataset.y));
+  $('prev').disabled = i === 0; $('next').disabled = i === moments.length - 1;
+  $('at').textContent = `${i + 1} of ${moments.length}`;
+};
+$('prev').onclick = () => goTo(now - 1); $('next').onclick = () => goTo(now + 1);
+$('moments').classList.add('on'); $('step').hidden = false; goTo(1);
 }
