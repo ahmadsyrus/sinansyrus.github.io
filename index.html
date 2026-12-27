@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <title>{{ p.name }}</title>
-<meta name="claude:search" content="Personal portfolio website of a fund accountant and analyst in Luxembourg. Visitors play a payment-checking game, compare fund fees with sliders, explore a 201-person climate survey, and switch case studies between plain and technical wording. Petrol blue with a large portrait. Also a CV, resume or online profile.">
+<meta name="claude:search" content="Personal portfolio website of a fund accountant and analyst in Luxembourg. Visitors play a payment-checking game, compare fund fees with sliders, explore a 201-person climate survey, filter projects, explore a map of past work, and switch case studies between plain and technical wording. Petrol blue with a large portrait. Also a CV, resume or online profile.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{ p.description | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
@@ -20,7 +20,7 @@
 <body>
 <header class="hero band">
   <img src="assets/sinan-syrus.jpg" width="1300" height="1539" alt="Portrait of {{ p.name }}, smiling, in a dark suit, striped shirt and burgundy tie" fetchpriority="high">
-  <nav aria-label="Main"><a class="home" href="#top" id="top">{{ p.name }}</a><span><a href="#try">Try my work</a><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span></nav>
+  <nav aria-label="Main"><a class="home" href="#top" id="top">{{ p.name }}</a><span><a href="#try">Try my work</a><a href="#cases">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span></nav>
   <div class="say">
     <h1>{{ p.headline }}</h1>
     <p>{{ p.intro }}</p>
@@ -47,7 +47,16 @@
   </div>
 </section>
 
-<section class="band tint" id="fees">
+<section class="band tint" id="improved">
+  <div class="head"><h2>What I improved</h2><p>Pick a place to see what changed and how.</p>
+  <div class="seg" id="imptabs" role="group" aria-label="Choose an improvement">{% for i in site.data.improvements %}<button data-i="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ i.tab }}</button>{% endfor %}</div></div>
+  <div id="implist" aria-live="polite">{% for i in site.data.improvements %}<article class="tool"{% unless forloop.first %} hidden{% endunless %}>
+    <div class="story"><h3>{{ i.title }}</h3><dl><dt>The problem</dt><dd>{{ i.problem }}</dd><dt>What I did</dt><dd>{{ i.did }}</dd></dl><p class="small">{{ i.skills }}</p></div>
+    <div class="ba">{% assign top = 0 %}{% for b in i.bars %}{% if b.value > top %}{% assign top = b.value %}{% endif %}{% endfor %}{% for b in i.bars %}<div class="bar{% if forloop.last %} new{% endif %}"><p>{{ b.label }} <b>{{ b.show }}</b></p><div class="trk"><i style="--w:{{ b.value | times: 100.0 | divided_by: top }}%"></i></div></div>{% endfor %}</div>
+  </article>{% endfor %}</div>
+</section>
+
+<section class="band" id="fees">
   <div class="head"><h2>How much of the return do you keep?</h2>
   <p>For a hedge funds course I compared funds of funds, which charge two layers of fees, with DELTA, a cheaper strategy that copies hedge fund returns by rule. Move the sliders to see what the fees do over time.</p></div>
   <div class="tool">
@@ -61,7 +70,7 @@
   <details><summary>How this is calculated</summary><p>€100,000 invested, with the same return every year. Management fees come off first, then the performance fee on what is left. The two-layer structure pays 2% and 20% to the underlying funds, then 1% and 10% to the fund of funds. For the satellite fund, the 15% applies only above a 3% hurdle. Real returns vary from year to year, so treat this as an illustration, not a forecast or advice.</p></details>
 </section>
 
-<section class="band" id="survey">
+<section class="band tint" id="survey">
   <div class="head"><h2>Do degrees make people more climate-aware?</h2>
   <p>In 2021 my team surveyed 201 people to find out. We expected awareness to rise with education, and it didn't. Pick a question and a group to look for yourself.</p></div>
   <div class="tool">
@@ -76,15 +85,26 @@
 </section>
 
 <section class="band deep" id="cases">
-  <div class="head"><h2>Same work, two ways of telling it</h2>
-  <p>Specialists want the method. Everyone else wants the point. Switch between them.</p>
-  <div class="seg" role="group" aria-label="Choose how the case studies are written"><button id="plain" aria-pressed="true">Plain</button><button id="tech" aria-pressed="false">Technical</button></div></div>
+  <div class="head"><h2>Projects, told two ways</h2>
+  <p>Specialists want the method. Everyone else wants the point. Switch between them, or filter by theme.</p>
+  <div class="seg" role="group" aria-label="Choose how the case studies are written"><button id="plain" aria-pressed="true">Plain</button><button id="tech" aria-pressed="false">Technical</button></div>
+  <div class="seg" id="themes" role="group" aria-label="Filter projects by theme"><button data-t="" aria-pressed="true">All</button><button data-t="finance" aria-pressed="false">Finance</button><button data-t="learning" aria-pressed="false">Learning and games</button><button data-t="events" aria-pressed="false">Partners and events</button><button data-t="research" aria-pressed="false">Research</button></div></div>
   <div class="cases" id="caselist" data-mode="plain">
-  {% for c in site.data.projects %}<article><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p></div></article>
+  {% for c in site.data.projects %}<article data-t="{{ c.theme }}"><p class="fig">{{ c.figure }}<small>{{ c.figure_label }}</small></p><div><h3>{{ c.title }}</h3><p class="kind">{{ c.kind }}</p><p class="plain">{{ c.plain }}</p><p class="tech">{{ c.technical }}</p><p class="tools tech">{{ c.tools }}</p></div></article>
   {% endfor %}</div>
+  <div id="more"><h3>More projects</h3><div class="more">{% for c in site.data.more_projects %}<article data-t="{{ c.theme }}"><h4>{{ c.title }}</h4><p class="kind">{{ c.kind }}</p><p>{{ c.text }}</p></article>{% endfor %}</div></div>
 </section>
 
-<section class="band" id="experience">
+<section class="band" id="where">
+  <div class="head"><h2>Where I've worked, and on what</h2><p>Choose a type of work to see where I did it, or an employer to see everything I did there.</p></div>
+  <div class="map">{% include map.svg %}<div id="pins"></div></div>
+  <p class="remote">Remotely, for teams in <span id="remote"></span></p>
+  <div class="pick"><div><h3 id="lp">Type of work</h3><div class="seg" id="procs" role="group" aria-labelledby="lp"></div></div><div><h3 id="lw">Employer</h3><div class="seg" id="places" role="group" aria-labelledby="lw"></div></div></div>
+  <div id="done" aria-live="polite"></div>
+  <script type="application/json" id="workdata">{{ site.data.work | jsonify | replace: "</", "<\/" }}</script>
+</section>
+
+<section class="band tint" id="experience">
   <div class="head"><h2>Experience</h2>
   <p>Hiring for something specific? Choose it, and the relevant work stands out.</p>
   <div class="seg" id="filter" role="group" aria-label="Highlight experience"><button data-f="" aria-pressed="true">Everything</button><button data-f="finance" aria-pressed="false">Finance</button><button data-f="data" aria-pressed="false">Data</button><button data-f="learning" aria-pressed="false">Learning</button><button data-f="policy" aria-pressed="false">Policy</button></div>
@@ -94,7 +114,7 @@
   {% endfor %}</div>
 </section>
 
-<section class="band tint" id="education">
+<section class="band" id="education">
   <div class="head"><h2>Three degrees, one habit</h2><p>Each taught me a different way to answer the same question: what do the numbers actually say, and who needs to know?</p></div>
   <div class="edu">{% for e in site.data.education %}<article><h3>{{ e.gave }}</h3><p>{{ e.degree }}<br><b>{{ e.school }}</b></p><p class="small">{{ e.dates }}</p></article>{% endfor %}</div>
   <dl class="skills">{% for s in site.data.skills %}<div><dt>{{ s.group }}</dt><dd>{{ s.items }}</dd></div>{% endfor %}</dl>

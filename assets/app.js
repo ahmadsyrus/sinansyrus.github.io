@@ -97,4 +97,37 @@ chips.forEach(b => b.onclick = () => {
   items.forEach(li => { const on = f && li.dataset.tags.split(' ').includes(f); n += on; li.className = f ? (on ? 'on' : 'dim') : ''; });
   $('count').textContent = f ? `${n} of ${items.length} points highlighted` : '';
 });
+
+/* ---------- 6. What I improved ---------- */
+const tabs = [...document.querySelectorAll('#imptabs button')], imps = [...$('implist').children];
+tabs.forEach((b, i) => b.onclick = () => { press(tabs, b); imps.forEach((a, k) => a.hidden = k !== i); });
+
+/* ---------- 7. Project themes ---------- */
+const themes = [...document.querySelectorAll('#themes button')], projects = [...document.querySelectorAll('#cases article')];
+themes.forEach(b => b.onclick = () => {
+  press(themes, b); const t = b.dataset.t;
+  projects.forEach(a => a.hidden = !!t && a.dataset.t !== t);
+  $('more').hidden = ![...$('more').querySelectorAll('article')].some(a => !a.hidden);
+});
+
+/* ---------- 8. Map of work ---------- */
+const work = JSON.parse($('workdata').textContent), cities = [...new Set(work.places.map(p => p.city))];
+const pins = cities.map(c => { const p = work.places.find(q => q.city === c), d = document.createElement('div'), s = document.createElement('span'); if (p.remote) { s.className = 'far'; s.textContent = c; return s; } d.className = 'pin ' + p.side; d.dataset.x = p.x; d.dataset.y = p.y; s.textContent = c; d.append(document.createElement('i'), s); return d; });
+const near = pins.filter(d => d.dataset.x);
+$('pins').append(...near); $('remote').append(...pins.filter(d => !d.dataset.x));
+const phone = matchMedia('(max-width:560px)');
+/* On phones the map is zoomed: these numbers match the .map svg rule in style.css. */
+const pinUp = () => near.forEach(d => { const x = +d.dataset.x, y = +d.dataset.y; d.style.left = (phone.matches ? x * 1.35 - 19 : x) + '%'; d.style.top = y + '%'; });
+phone.onchange = pinUp; pinUp();
+const make = (host, label, pick) => { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', false); b.onclick = () => { press([...document.querySelectorAll('.pick button')], b); pick(); }; host.append(b); return b; };
+const entry = (h, sub, text) => { const d = document.createElement('div'), a = document.createElement('h4'), s = document.createElement('small'), p = document.createElement('p'); a.textContent = h; if (sub) { s.textContent = sub; a.append(s); } p.textContent = text; d.append(a, p); return d; };
+const light = list => pins.forEach((d, i) => d.classList.toggle('on', list.some(p => p.city === cities[i])));
+const procs = work.processes.map(r => make($('procs'), r.name, () => {
+  const at = work.places.filter(p => r.done[p.id]); light(at);
+  $('done').replaceChildren(...at.map(p => entry(p.name, p.city + (p.remote ? ', remote' : ''), r.done[p.id])));
+}));
+work.places.forEach(p => make($('places'), p.name, () => {
+  light([p]); $('done').replaceChildren(...work.processes.filter(r => r.done[p.id]).map(r => entry(r.name, '', r.done[p.id])));
+}));
+procs[0].click();
 }

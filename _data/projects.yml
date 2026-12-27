@@ -1,5 +1,42 @@
 # Smaller case studies. Each one is told twice: "plain" for anyone, "technical" for specialists.
+- title: Six months of training, or two weeks?
+  theme: learning
+  kind: Audit of L'Oréal's MYT (Make Your Technology) program, 2022, team lead
+  figure: 2 weeks
+  figure_label: recommended length, down from 6 months
+  plain: >-
+    L'Oréal had a six-month program in its first tech incubator. I led a team that compared how it was built with what
+    it was meant to achieve, and we recommended a version that gets there in two weeks.
+  technical: >-
+    Learning analytics audit of program design against L'Oréal's performance objectives. Mapped the learner journey,
+    defined KPIs with dashboards to track them, and rebuilt the program grid from six months to two weeks.
+  tools: Learning analytics, instructional design, KPI dashboards
+- title: Four UN goals, one community
+  theme: events
+  kind: UNESCO's LearningPlanet Alliance, 2022
+  figure: 4 projects
+  figure_label: with partners including Ville de Paris, BnF and UNDP
+  plain: >-
+    I was the person partners called. I kept four social impact projects moving, helped run more than ten events,
+    and led workshops shaped by what each partner needed.
+  technical: >-
+    Coordinated timelines and delivery for 4 UN SDG initiatives and 10+ events, designed and facilitated workshops from needs
+    analyses and feedback, and built a framework for recurring impact monitoring reports.
+  tools: Partner coordination, facilitation, impact monitoring
+- title: Can a game teach colonial history?
+  theme: learning
+  kind: Conflict simulation game, University College Utrecht, 2021, team project
+  figure: The Americas
+  figure_label: the setting, during European colonization
+  plain: >-
+    We made a game about the European colonization of the Americas that mixes learning, strategy and entertainment,
+    so players pick up geopolitics and history by playing.
+  technical: >-
+    Co-created educational simulation of colonial geopolitics, combining historical content with strategic play. Built on exchange
+    in Utrecht, where I took Conflict Simulation and Negotiation.
+  tools: Game design, conflict simulation
 - title: Is PayPal worth more than its price?
+  theme: finance
   kind: Equity research, 2025
   figure: "+11.9%"
   figure_label: upside to my $80.95 target, a buy call
@@ -11,6 +48,7 @@
     DCF valuation cross-checked against EV/EBITDA multiples for Visa, Mastercard, Block and Adyen.
   tools: Excel, DCF, peer multiples
 - title: What moves a retail share price?
+  theme: finance
   kind: Econometrics on Walmart, 2024, co-authored
   figure: "3"
   figure_label: periods modeled, from 1990 to 2024
@@ -22,6 +60,7 @@
     run for the full sample, pre-COVID and COVID-era. VBA what-if tool, plus DCF and multiples as a cross-check.
   tools: R, Excel, VBA
 - title: Why does Halozyme keep more of each sale?
+  theme: finance
   kind: Equity research, 2025
   figure: "84.3%"
   figure_label: gross margin, against 69.8% for its industry
@@ -32,18 +71,8 @@
     Buy recommendation based on margin profile, ROE and PEG. Reviewed capital structure, WACC and shareholder returns,
     with downside from patents and the Merck dispute.
   tools: Peer benchmarking, WACC, PEG
-- title: Six months of training, or two weeks?
-  kind: Program audit for L'Oréal's MYT tech incubator, 2022, team project
-  figure: 2 weeks
-  figure_label: recommended length, down from 6 months
-  plain: >-
-    We compared how a six-month training program was built with what it was meant to achieve,
-    and recommended a version that gets there in two weeks.
-  technical: >-
-    Learning analytics audit of program design against L'Oréal's performance objectives,
-    with defined KPIs and a redesign of the curriculum from six months to two weeks.
-  tools: Learning analytics, instructional design
 - title: Does more training mean better performance?
+  theme: learning
   kind: Master's thesis at Université Paris Cité, 2023
   figure: 3 years
   figure_label: of employee data studied
@@ -55,6 +84,7 @@
     performance and potential ratings at Faurecia Clean Mobility, using surveys, reports, interviews and annual reviews.
   tools: R, survey design, interviews
 - title: Could satellites catch greenwashing?
+  theme: finance
   kind: Hedge fund design, 2026, team project
   figure: 1.25 / 15
   figure_label: proposed fee, with a 3% hurdle

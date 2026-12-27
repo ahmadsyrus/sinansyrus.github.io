@@ -1,0 +1,45 @@
+# Drives the map. x and y are positions on the map in percent. side is where the label sits.
+# Places marked remote: true are listed under the map instead.
+places:
+  - { id: saltgate, name: Saltgate, city: Luxembourg, x: 33.3, y: 32.2, side: right }
+  - { id: forvia, name: FORVIA, city: Paris, x: 27.2, y: 34, side: left }
+  - { id: unesco, name: UNESCO LearningPlanet Alliance, city: Paris, x: 27.2, y: 34, side: left }
+  - { id: embassy, name: Embassy of Pakistan, city: Ankara, x: 78.9, y: 77.8, side: left }
+  - { id: dnb, name: D&B Consulting Group, city: South Korea, remote: true }
+  - { id: dream3, name: Dream 3 Consulting, city: Lahore, remote: true }
+processes:
+  - name: Checks and controls
+    done:
+      saltgate: Checked 250+ payments against invoices and approvals, with callbacks to suppliers before any new bank details were used.
+      embassy: Supported name screening, client verification and record-keeping for consular services.
+      unesco: Applied screening protocols so new members fit each project's goals.
+  - name: Accounting and reporting
+    done:
+      saltgate: Kept the books of 3 funds, traced reconciliation differences to their cause, and prepared annual accounts, quarterly packs and tax returns.
+  - name: Cash and budgets
+    done:
+      saltgate: Reported cash in three currencies each week and recommended transfers before accounts ran short.
+      forvia: Tracked a €1M+ annual training budget and helped it stretch further after a 13% cut.
+      embassy: Worked on budget proposals for 5 COVID-19 relief initiatives, securing $50,000.
+  - name: Data and dashboards
+    done:
+      forvia: Automated a Power BI dashboard for senior management and analyzed 4 surveys with 18,000+ responses.
+      dnb: Built Power BI reports so clients could follow how training was working.
+      unesco: Designed a framework for recurring impact reports.
+      saltgate: Kept Excel trackers for cash and payments using pivots and lookups.
+  - name: Training and learning
+    done:
+      dream3: Advise students and mentor them through research papers.
+      forvia: Designed training programs, helped manage the learning platform, and measured results with surveys and quizzes.
+      unesco: Designed and facilitated workshops based on what partners said they needed.
+      dnb: Designed tailored courses and refined digital content using learning metrics.
+  - name: Partners and events
+    done:
+      unesco: Main contact for 4 projects with partners including Ville de Paris, BnF and UNDP, and for 10+ events.
+      embassy: Coordinated the 2019 cultural festival with diplomatic, local and media partners, beating expected turnout under budget.
+      saltgate: Day-to-day contact for fund managers, banks and auditors.
+  - name: Research and writing
+    done:
+      embassy: Wrote 20+ political and economic briefs for visiting dignitaries.
+      dream3: Guide students' history and policy research from question to finished paper.
+      forvia: Ran a three-year study of training and performance for my master's thesis.

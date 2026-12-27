@@ -1,0 +1,26 @@
+# "What I improved": each entry is one button. Bars compare before and after (any unit, same scale).
+- tab: L'Oréal
+  title: A six-month program, redesigned to fit two weeks
+  bars:
+    - { label: Before, value: 26, show: 6 months }
+    - { label: Recommended, value: 2, show: 2 weeks }
+  problem: L'Oréal's MYT (Make Your Technology) program ran for six months. My team was asked whether its design met its goals.
+  did: We audited it with learning analytics, set KPIs, and redesigned it around L'Oréal's performance objectives.
+  skills: Learning analytics, program design, KPIs
+- tab: UNESCO
+  title: A community that doubled in six months
+  bars:
+    - { label: Before, value: 105, show: 105 members }
+    - { label: After, value: 200, show: 200+ members }
+  problem: The LearningPlanet Alliance needed more of the right people around its projects.
+  did: I ran outreach campaigns, screened new members so they fit each project's goals, and helped onboard 5 partner organizations.
+  skills: Outreach, partnerships, screening
+- tab: FORVIA
+  title: Training kept going on a smaller budget
+  bars:
+    - { label: Budget before, value: 100, show: 100% }
+    - { label: Budget after, value: 87, show: 87% }
+    - { label: Training participation, value: 98, show: 98% }
+  problem: The training budget was cut by 13%, but people still needed their training.
+  did: I used needs assessments and career projections to decide where money mattered most, and built a Power BI dashboard so managers could see spending as it happened.
+  skills: Power BI, budgeting, needs assessment
